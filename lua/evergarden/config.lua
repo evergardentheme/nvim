@@ -3,8 +3,8 @@
 --- for default options see |evergarden.config.default|
 ---@tag evergarden.config
 ---@class evergarden.types.config
----@field theme evergarden.types.config.theme -- |evergarden.config.theme|
----@field editor evergarden.types.config.editor -- |evergarden.config.editor|
+---@field theme? evergarden.types.config.theme -- |evergarden.config.theme|
+---@field editor? evergarden.types.config.editor -- |evergarden.config.editor|
 ---@field cache? boolean -- |evergarden.cache|
 ---@field style? evergarden.types.styleconfig -- |evergarden.styleconfig|
 ---@field integrations? evergarden.types.config.integrations -- |evergarden.integrations|
@@ -60,7 +60,7 @@
 ---@class evergarden.types.config.editor
 ---@field transparent_background? boolean
 ---@field override_terminal? boolean
----@field cursor { color: evergarden.types.colors.enum|'accent'|'none' }
+---@field cursor? { color: evergarden.types.colors.enum|'accent'|'none' }
 ---@field sign? { color: evergarden.types.colors.enum|'none' }
 ---@field float? { color: evergarden.types.colors.enum|'none', solid_border: boolean }
 ---@field completion? { color: evergarden.types.colors.enum|'none', selected: { color: evergarden.types.colors.enum|'none', style: evergarden.types.styleopt } }
@@ -69,17 +69,18 @@
 ---@alias evergarden.types.config.editor.statusline.child { ['fg'|'bg']: evergarden.types.colors.enum|'none' }
 
 ---@tag evergarden.styleconfig
----@class evergarden.types.styleconfig
----@field tabline evergarden.types.styleopt
----@field search evergarden.types.styleopt
----@field incsearch evergarden.types.styleopt
----@field diagnostics evergarden.types.styleopt
----@field types evergarden.types.styleopt
----@field keyword evergarden.types.styleopt
----@field comment evergarden.types.styleopt
----@field spell evergarden.types.styleopt
----@field notes evergarden.types.styleopt
----@field disable_styles evergarden.types.styleopt
+---@alias evergarden.types.styleconfig table<evergarden.types.styleconfig.enum, evergarden.types.styleopt?>
+---@alias evergarden.types.styleconfig.enum
+---|'tabline'
+---|'search'
+---|'incsearch'
+---|'diagnostics'
+---|'types'
+---|'keyword'
+---|'comment'
+---|'spell'
+---|'notes'
+---|'disable_styles'
 ---@usage
 --- >lua
 ---  style = {
@@ -117,30 +118,31 @@
 ---@field which_key? boolean folke/which-key.nvim
 
 --- allows enabling integrations for different mini plugins
----@class evergarden.types.config.integrations.mini
----@field enable boolean
----@field animate boolean
----@field clue boolean
----@field completion boolean
----@field cursorword boolean
----@field deps boolean
----@field diff boolean
----@field files boolean
----@field hipatterns boolean
----@field icons boolean
----@field indentscope boolean
----@field jump boolean
----@field jump2d boolean
----@field map boolean
----@field notify boolean
----@field operators boolean
----@field pick boolean
----@field starters boolean
----@field statusline boolean
----@field surround boolean
----@field tabline boolean
----@field test boolean
----@field trailspace boolean
+---@alias evergarden.types.config.integrations.mini table<evergarden.types.config.integrations.mini.enum, boolean?>
+---@alias evergarden.types.config.integrations.mini.enum
+---|'enable'
+---|'animate'
+---|'clue'
+---|'completion'
+---|'cursorword'
+---|'deps'
+---|'diff'
+---|'files'
+---|'hipatterns'
+---|'icons'
+---|'indentscope'
+---|'jump'
+---|'jump2d'
+---|'map'
+---|'notify'
+---|'operators'
+---|'pick'
+---|'starters'
+---|'statusline'
+---|'surround'
+---|'tabline'
+---|'test'
+---|'trailspace'
 
 local M = {}
 local H = {}
