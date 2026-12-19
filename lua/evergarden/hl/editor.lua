@@ -201,5 +201,10 @@ return function(theme, config)
     -- WinBar
     WinBar = { theme.subtext0 },
     WinBarNC = { theme.overlay2 },
+
+    StatusLineRemote = {
+      theme.skye,
+      utils.blend(theme.skye, theme.base, 0.16),
+    },
   }
 end
